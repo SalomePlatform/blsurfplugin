@@ -22,7 +22,7 @@
 # Python API for the MG-CADSurf meshing plug-in module.
 
 from salome.smesh.smesh_algorithm import Mesh_Algorithm
-import GEOM
+from salome.kernel import GEOM
 
 LIBRARY = "libBLSURFEngine.so"
 
@@ -41,8 +41,9 @@ BLSURF_Custom, BLSURF_GlobalSize, BLSURF_LocalSize = MG_CADSURF_Custom, MG_CADSU
 # import BLSURFPlugin module if possible
 noBLSURFPlugin = 0
 try:
-  import BLSURFPlugin
-  from BLSURFPlugin import MG_EnforcedMesh1D
+  from salome.kernel import BLSURFPlugin
+  from salome.kernel import BLSURFPlugin__POA
+  from salome.kernel.BLSURFPlugin import MG_EnforcedMesh1D
 
 except ImportError:
   noBLSURFPlugin = 1

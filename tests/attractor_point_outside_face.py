@@ -19,11 +19,11 @@
 #
 
 import sys
-import salome
+from salome.kernel import salome
 
 salome.salome_init()
 
-import  SMESH, SALOMEDS
+from salome.kernel import SMESH, SALOMEDS
 
 ## Compute the minimum area of the faces of the mesh
 def getMinArea(mesh):
@@ -35,10 +35,10 @@ def getMinArea(mesh):
 ### GEOM component
 ###
 
-import GEOM
+from salome.kernel import GEOM
 from salome.geom import geomBuilder
 import math
-import SALOMEDS
+from salome.kernel import SALOMEDS
 
 
 geompy = geomBuilder.New()

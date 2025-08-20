@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
-import salome
+from salome.kernel import salome
 import math
 
-import GEOM
+from salome.kernel import GEOM
 from salome.geom import geomBuilder
 geompy = geomBuilder.New()
 
@@ -88,7 +88,7 @@ geompy.addToStudyInFather(part, sources, "sources")
 # Mesh
 # ====
 
-import SMESH
+from salome.kernel import SMESH
 from salome.smesh import smeshBuilder
 smesh = smeshBuilder.New()
 

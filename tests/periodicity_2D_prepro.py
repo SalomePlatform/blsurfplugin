@@ -19,7 +19,7 @@
 #
 
 import sys
-import salome
+from salome.kernel import salome
 
 ###
 ### GEOM component
@@ -27,7 +27,7 @@ import salome
 
 import math
 
-import GEOM
+from salome.kernel import GEOM
 from salome.geom import geomBuilder
 geompy = geomBuilder.New()
 
@@ -77,7 +77,7 @@ geompy.addToStudyInFather(part, source_face, "source_face")
 # Mesh
 # ====
 
-import SMESH
+from salome.kernel import SMESH
 from salome.smesh import smeshBuilder
 smesh = smeshBuilder.New()
 

@@ -19,7 +19,7 @@
 #
 
 import sys
-import salome
+from salome.kernel import salome
 
 salome.salome_init()
 
@@ -27,7 +27,7 @@ salome.salome_init()
 ### GEOM component
 ###
 
-import GEOM
+from salome.kernel import GEOM
 from salome.geom import geomBuilder
 geompy = geomBuilder.New()
 
@@ -54,7 +54,7 @@ geompy.addToStudyInFather(Partition_1, gr_vertices, "vertices")
 ### SMESH component
 ###
 
-import SMESH
+from salome.kernel import SMESH
 from salome.smesh import smeshBuilder
 smesh = smeshBuilder.New()
 

@@ -22,7 +22,7 @@
 # new_1331_test_quadrangles_gradation.py as the starting geometrical part should
 # be 3D and not 2D. A 2D part does not constitute a representative case.
 import sys
-import salome
+from salome.kernel import salome
 
 salome.salome_init()
 theStudy = salome.myStudy
@@ -31,10 +31,10 @@ theStudy = salome.myStudy
 ### GEOM component
 ###
 
-import GEOM
+from salome.kernel import GEOM
 from salome.geom import geomBuilder
 import math
-import SALOMEDS
+from salome.kernel import SALOMEDS
 
 
 geompy = geomBuilder.New()
@@ -62,10 +62,10 @@ geompy.addToStudy( Fuse_1, 'Fuse_1' )
 ### SMESH component
 ###
 
-import  SMESH, SALOMEDS
+from salome.kernel import SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
-from salome.BLSURFPlugin import BLSURFPluginBuilder
+from salome.kernel.BLSURFPlugin import BLSURFPluginBuilder
 
 smesh = smeshBuilder.New()
 

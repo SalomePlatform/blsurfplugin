@@ -19,7 +19,7 @@
 #
 
 import sys
-import salome
+from salome.kernel import salome
 
 salome.salome_init()
 
@@ -27,10 +27,10 @@ salome.salome_init()
 ### GEOM component
 ###
 
-import GEOM
+from salome.kernel import GEOM
 from salome.geom import geomBuilder
 import math
-import SALOMEDS
+from salome.kernel import SALOMEDS
 
 
 geompy = geomBuilder.New()
@@ -54,10 +54,10 @@ geompy.addToStudy( Partition_1, 'Partition_1' )
 ### SMESH component
 ###
 
-import  SMESH, SALOMEDS
+from salome.kernel import SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
-from salome.BLSURFPlugin import BLSURFPluginBuilder
+from salome.kernel.BLSURFPlugin import BLSURFPluginBuilder
 
 smesh = smeshBuilder.New()
 Mesh_1 = smesh.Mesh(Partition_1)

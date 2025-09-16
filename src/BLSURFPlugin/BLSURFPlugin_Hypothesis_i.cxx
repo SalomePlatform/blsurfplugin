@@ -1046,7 +1046,7 @@ CORBA::Double BLSURFPlugin_Hypothesis_i::GetVolumeProximityRatio()
 void BLSURFPlugin_Hypothesis_i::SetVerbosity(CORBA::Short theVal) {
   ASSERT(myBaseImpl);
   if (theVal < 0 || theVal > 10)
-    THROW_SALOME_CORBA_EXCEPTION( "Invalid verbosity level",SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Invalid verbosity level",SALOME_CMOD::BAD_PARAM );
   this->GetImpl()->SetVerbosity(theVal);
   SMESH::TPythonDump() << _this() << ".SetVerbosity( " << theVal << " )";
 }
@@ -1067,15 +1067,15 @@ void BLSURFPlugin_Hypothesis_i::SetEnforcedMeshes(const BLSURFPlugin::EnforcedMe
   {
     const BLSURFPlugin::MG_EnforcedMesh1D & inEM = theMeshes[ i ];
     if ( CORBA::is_nil( inEM.mesh ))
-      THROW_SALOME_CORBA_EXCEPTION( "NULL enforced mesh",SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( "NULL enforced mesh",SALOME_CMOD::BAD_PARAM );
 
     SMESH::SMESH_Mesh_var mesh = inEM.mesh->GetMesh();
     if ( CORBA::is_nil( mesh ))
-      THROW_SALOME_CORBA_EXCEPTION( "BAD enforced mesh",SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( "BAD enforced mesh",SALOME_CMOD::BAD_PARAM );
 
     int meshID = GetMeshPersistentId( mesh );
     if ( meshID < 0 )
-      THROW_SALOME_CORBA_EXCEPTION( "BAD enforced mesh",SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( "BAD enforced mesh",SALOME_CMOD::BAD_PARAM );
 
     bool isGroup = false;
     int   partID = GetMeshPartPersistentId( inEM.mesh, isGroup );
@@ -1229,9 +1229,9 @@ void BLSURFPlugin_Hypothesis_i::SetMaxNumberOfPointsPerPatch( CORBA::Long nb )
       this->GetImpl()->SetMaxNumberOfPointsPerPatch(nb);
 
     } catch (const std::invalid_argument& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     } catch (SALOME_Exception& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     }
     SMESH::TPythonDump() << _this() << ".SetMaxNumberOfPointsPerPatch( " << nb << " )";
   }
@@ -1251,9 +1251,9 @@ void BLSURFPlugin_Hypothesis_i::SetMaxNumberOfThreads( CORBA::Long nb )
       this->GetImpl()->SetMaxNumberOfThreads(nb);
 
     } catch (const std::invalid_argument& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     } catch (SALOME_Exception& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     }
     SMESH::TPythonDump() << _this() << ".SetMaxNumberOfThreads( " << nb << " )";
   }
@@ -1335,9 +1335,9 @@ void BLSURFPlugin_Hypothesis_i::SetPeriodicTolerance( CORBA::Double tol )
       this->GetImpl()->SetPeriodicTolerance(tol);
 
     } catch (const std::invalid_argument& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     } catch (SALOME_Exception& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     }
     SMESH::TPythonDump() << _this() << ".SetPeriodicTolerance( " << tol << " )";
   }
@@ -1349,9 +1349,9 @@ double BLSURFPlugin_Hypothesis_i::GetPeriodicTolerance()
     return this->GetImpl()->GetPeriodicTolerance();
 
   } catch (const std::invalid_argument& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
   return -1;
 }
@@ -1365,9 +1365,9 @@ void BLSURFPlugin_Hypothesis_i::SetRequiredEntities( const char* howToTreat )
       this->GetImpl()->SetRequiredEntities(howToTreat);
 
     } catch (const std::invalid_argument& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     } catch (SALOME_Exception& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     }
     SMESH::TPythonDump() << _this() << ".SetRequiredEntities( '" << howToTreat << "' )";
   }
@@ -1390,9 +1390,9 @@ void BLSURFPlugin_Hypothesis_i::SetSewingTolerance( CORBA::Double tol )
       SMESH::TPythonDump() << _this() << ".SetSewingTolerance( " << tol << " )";
 
     } catch (const std::invalid_argument& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     } catch (SALOME_Exception& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     }
   }
 }
@@ -1404,9 +1404,9 @@ CORBA::Double BLSURFPlugin_Hypothesis_i::GetSewingTolerance()
     return this->GetImpl()->GetSewingTolerance();
 
   } catch (const std::invalid_argument& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
   return -1;
 }
@@ -1420,9 +1420,9 @@ void BLSURFPlugin_Hypothesis_i::SetTags( const char* howToTreat )
       this->GetImpl()->SetTags(howToTreat);
     }
     catch (const std::invalid_argument& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     } catch (SALOME_Exception& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     }
   }
   SMESH::TPythonDump() << _this() << ".SetTags( '" << howToTreat << "' )";
@@ -1499,7 +1499,7 @@ void BLSURFPlugin_Hypothesis_i::SetHyperPatchShapes(const BLSURFPlugin::THyperPa
       CORBA::String_var entry = shapeList[ j ]->GetStudyEntry();
       if ( !entry.in() || !entry.in()[0] )
         THROW_SALOME_CORBA_EXCEPTION( "BLSURFPlugin_Hypothesis::SetHyperPatchShapes(), "
-                                      "Not published hyper-patch shape", SALOME::BAD_PARAM );
+                                      "Not published hyper-patch shape", SALOME_CMOD::BAD_PARAM );
       entryList[ j ] = CORBA::string_dup( entry );
     }
   }
@@ -1774,9 +1774,9 @@ void BLSURFPlugin_Hypothesis_i::SetOptionValue(const char* optionName, const cha
       }
     }
   } catch (const std::invalid_argument& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -1852,9 +1852,9 @@ void BLSURFPlugin_Hypothesis_i::SetPreCADOptionValue(const char* optionName, con
         this->GetImpl()->SetPreCADOptionValue(optionName, optionValue);
     }
   } catch (const std::invalid_argument& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
   if (valueChanged)
     SMESH::TPythonDump() << _this() << ".SetPreCADOptionValue( '" << optionName << "', '" << optionValue << "' )";
@@ -1868,9 +1868,9 @@ char* BLSURFPlugin_Hypothesis_i::GetOptionValue(const char* optionName) {
     bool isDefault;
     return CORBA::string_dup(this->GetImpl()->GetOptionValue(optionName,&isDefault).c_str());
   } catch (const std::invalid_argument& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
   return 0;
 }
@@ -1883,9 +1883,9 @@ char* BLSURFPlugin_Hypothesis_i::GetPreCADOptionValue(const char* optionName) {
     bool isDefault;
     return CORBA::string_dup(this->GetImpl()->GetPreCADOptionValue(optionName,&isDefault).c_str());
   } catch (const std::invalid_argument& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
   return 0;
 }
@@ -2093,7 +2093,7 @@ void BLSURFPlugin_Hypothesis_i::SetAdvancedOption(const char* optionsAndValues)
     }
     else
     {
-      THROW_SALOME_CORBA_EXCEPTION( "Uneven number of options and values" ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( "Uneven number of options and values" ,SALOME_CMOD::BAD_PARAM );
     }
   }
   dump << _this() << ".SetAdvancedOption( '" << optionsAndValues << "' )";
@@ -2156,21 +2156,21 @@ void BLSURFPlugin_Hypothesis_i::SetSizeMapEntry(const char* entry, const char* s
 {
   ASSERT(myBaseImpl);
   if ( !entry || !entry[0] )
-    THROW_SALOME_CORBA_EXCEPTION( "SetSizeMapEntry(): empty geom entry", SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "SetSizeMapEntry(): empty geom entry", SALOME_CMOD::BAD_PARAM );
   bool valueChanged = false;
   try {
     valueChanged = (this->GetImpl()->GetSizeMapEntry(entry) != sizeMap);
     if (valueChanged)
       this->GetImpl()->SetSizeMapEntry(entry, sizeMap);
   } catch (const std::invalid_argument& ex) {
-    SALOME::ExceptionStruct ExDescription;
+    SALOME_CMOD::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
-    ExDescription.type = SALOME::BAD_PARAM;
+    ExDescription.type = SALOME_CMOD::BAD_PARAM;
     ExDescription.sourceFile = "BLSURFPlugin_Hypothesis::SetSizeMapEntry(entry,sizemap)";
     ExDescription.lineNumber = 0;
-    throw SALOME::SALOME_Exception(ExDescription);
+    throw SALOME_CMOD::SALOME_Exception(ExDescription);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
   if (valueChanged)
     SMESH::TPythonDump() << _this() << ".SetSizeMap(" << entry << ", '" << sizeMap << "' )";
@@ -2194,14 +2194,14 @@ void BLSURFPlugin_Hypothesis_i::SetConstantSizeMapEntry(const char* entry, GEOM:
     if (valueChanged)
       this->GetImpl()->SetSizeMapEntry(entry, sizeMapFunction.str());
   } catch (const std::invalid_argument& ex) {
-    SALOME::ExceptionStruct ExDescription;
+    SALOME_CMOD::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
-    ExDescription.type = SALOME::BAD_PARAM;
+    ExDescription.type = SALOME_CMOD::BAD_PARAM;
     ExDescription.sourceFile = "BLSURFPlugin_Hypothesis::SetSizeMapEntry(entry,sizemap)";
     ExDescription.lineNumber = 0;
-    throw SALOME::SALOME_Exception(ExDescription);
+    throw SALOME_CMOD::SALOME_Exception(ExDescription);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
   if (valueChanged)
     SMESH::TPythonDump() << _this() << ".SetConstantSizeMap(" << entry << ", " << sizeMap << " )";
@@ -2222,14 +2222,14 @@ void BLSURFPlugin_Hypothesis_i::SetAttractorEntry(const char* entry, const char*
       this->GetImpl()->SetAttractorEntry(entry, attractor);
     }
   } catch (const std::invalid_argument& ex) {
-    SALOME::ExceptionStruct ExDescription;
+    SALOME_CMOD::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
-    ExDescription.type = SALOME::BAD_PARAM;
+    ExDescription.type = SALOME_CMOD::BAD_PARAM;
     ExDescription.sourceFile = "BLSURFPlugin_Hypothesis::SetAttractorEntry(entry,attractor)";
     ExDescription.lineNumber = 0;
-    throw SALOME::SALOME_Exception(ExDescription);
+    throw SALOME_CMOD::SALOME_Exception(ExDescription);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
   if (valueChanged)
     SMESH::TPythonDump() << _this() << ".SetAttractor(" << entry << ", '" << attractor << "' )";
@@ -2245,14 +2245,14 @@ void BLSURFPlugin_Hypothesis_i::SetClassAttractorEntry(const char* entry, const 
     this->GetImpl()->SetClassAttractorEntry(entry, att_entry, StartSize, EndSize, ActionRadius, ConstantRadius);
   }
   catch (const std::invalid_argument& ex) {
-    SALOME::ExceptionStruct ExDescription;
+    SALOME_CMOD::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
-    ExDescription.type = SALOME::BAD_PARAM;
+    ExDescription.type = SALOME_CMOD::BAD_PARAM;
     ExDescription.sourceFile = "BLSURFPlugin_Hypothesis::SetClassAttractorEntry(entry, att_entry, StartSize, EndSize, ActionRadius, ConstantRadius)";
     ExDescription.lineNumber = 0;
-    throw SALOME::SALOME_Exception(ExDescription);
+    throw SALOME_CMOD::SALOME_Exception(ExDescription);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
   //if ( valueChanged )
   SMESH::TPythonDump() << _this() << ".SetAttractorGeom( "
@@ -2266,14 +2266,14 @@ char* BLSURFPlugin_Hypothesis_i::GetSizeMapEntry(const char* entry) {
   try {
     return CORBA::string_dup(this->GetImpl()->GetSizeMapEntry(entry).c_str());
   } catch (const std::invalid_argument& ex) {
-    SALOME::ExceptionStruct ExDescription;
+    SALOME_CMOD::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
-    ExDescription.type = SALOME::BAD_PARAM;
+    ExDescription.type = SALOME_CMOD::BAD_PARAM;
     ExDescription.sourceFile = "BLSURFPlugin_Hypothesis::GetSizeMapEntry(name)";
     ExDescription.lineNumber = 0;
-    throw SALOME::SALOME_Exception(ExDescription);
+    throw SALOME_CMOD::SALOME_Exception(ExDescription);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
   return 0;
 }
@@ -2285,14 +2285,14 @@ char* BLSURFPlugin_Hypothesis_i::GetAttractorEntry(const char* entry) {
   try {
     return CORBA::string_dup(this->GetImpl()->GetAttractorEntry(entry).c_str());
   } catch (const std::invalid_argument& ex) {
-    SALOME::ExceptionStruct ExDescription;
+    SALOME_CMOD::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
-    ExDescription.type = SALOME::BAD_PARAM;
+    ExDescription.type = SALOME_CMOD::BAD_PARAM;
     ExDescription.sourceFile = "BLSURFPlugin_Hypothesis::GetAttractorEntry(name)";
     ExDescription.lineNumber = 0;
-    throw SALOME::SALOME_Exception(ExDescription);
+    throw SALOME_CMOD::SALOME_Exception(ExDescription);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
   return 0;
 }
@@ -2308,15 +2308,15 @@ char* BLSURFPlugin_Hypothesis_i::GetAttractorEntry(const char* entry) {
 //     return CORBA::string_dup( this->GetImpl()->GetClassAttractorEntry(entry).c_str());
 //   }
 //   catch (const std::invalid_argument& ex) {
-//     SALOME::ExceptionStruct ExDescription;
+//     SALOME_CMOD::ExceptionStruct ExDescription;
 //     ExDescription.text = ex.what();
-//     ExDescription.type = SALOME::BAD_PARAM;
+//     ExDescription.type = SALOME_CMOD::BAD_PARAM;
 //     ExDescription.sourceFile = "BLSURFPlugin_Hypothesis::GetClassAttractorEntry(name)";
 //     ExDescription.lineNumber = 0;
-//     throw SALOME::SALOME_Exception(ExDescription);
+//     throw SALOME_CMOD::SALOME_Exception(ExDescription);
 //   }
 //   catch (SALOME_Exception& ex) {
-//     THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+//     THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
 //   }
 //   return 0;
 // }
@@ -2495,7 +2495,7 @@ void BLSURFPlugin_Hypothesis_i::SetAttractorGeom(GEOM::GEOM_Object_ptr theFace, 
       theFaceEntry = theSFace->GetID();
   }
   if (theFaceEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   
   if (theAttEntry.empty()) {
     if (theAttractor->GetShapeType() == GEOM::VERTEX)
@@ -2512,7 +2512,7 @@ void BLSURFPlugin_Hypothesis_i::SetAttractorGeom(GEOM::GEOM_Object_ptr theFace, 
       theAttEntry = theSAtt->GetID();
   }
   if (theAttEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   
   TopoDS_Face FaceShape = TopoDS::Face(SMESH_Gen_i::GetSMESHGen()->GeomObjectToShape( theFace ));
   TopoDS_Shape AttractorShape = SMESH_Gen_i::GetSMESHGen()->GeomObjectToShape( theAttractor );
@@ -2538,7 +2538,7 @@ void BLSURFPlugin_Hypothesis_i::UnsetAttractorGeom(GEOM::GEOM_Object_ptr theFace
   // }
   if ( !theFaceEntry.in() || !theFaceEntry.in()[0] ||
        !theAttrEntry.in() || !theAttrEntry.in()[0] )
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   
   GetImpl()->ClearEntry( theFaceEntry.in(), theAttrEntry.in() );
   SMESH::TPythonDump() << _this() << ".UnsetAttractorGeom( "
@@ -2917,7 +2917,7 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertex(GEOM::GEOM_Object_ptr theFace,
   ASSERT(myBaseImpl);
 
   if ((theFace->GetShapeType() != GEOM::FACE) && (theFace->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
 
   string theFaceEntry = theFace->GetStudyEntry();
@@ -2935,11 +2935,11 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertex(GEOM::GEOM_Object_ptr theFace,
       theFaceEntry = theSFace->GetID();
   }
   if (theFaceEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   try {
     return SetEnforcedVertexEntry(theFaceEntry.c_str(), x, y, z);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -2951,7 +2951,7 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertexNamed(GEOM::GEOM_Object_ptr the
   ASSERT(myBaseImpl);
 
   if ((theFace->GetShapeType() != GEOM::FACE) && (theFace->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
 
   string theFaceEntry = theFace->GetStudyEntry();
@@ -2969,12 +2969,12 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertexNamed(GEOM::GEOM_Object_ptr the
       theFaceEntry = theSFace->GetID();
   }
   if (theFaceEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   
   try {
     return SetEnforcedVertexEntry(theFaceEntry.c_str(), x, y, z, theVertexName);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -2986,11 +2986,11 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertexGeom(GEOM::GEOM_Object_ptr theF
   ASSERT(myBaseImpl);
 
   if ((theFace->GetShapeType() != GEOM::FACE) && (theFace->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
 
   if ((theVertex->GetShapeType() != GEOM::VERTEX) && (theVertex->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
 
   //  GEOM::GEOM_Gen_ptr geomGen = SMESH_Gen_i::GetGeomEngine( theFace );
@@ -3019,7 +3019,7 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertexGeom(GEOM::GEOM_Object_ptr theF
       theFaceEntry = theSFace->GetID();
   }
   if (theFaceEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   
   if (theVertexEntry.empty()) {
     if (theVertex->GetShapeType() == GEOM::VERTEX)
@@ -3032,13 +3032,13 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertexGeom(GEOM::GEOM_Object_ptr theF
       theVertexEntry = theSVertex->GetID();
   }
   if (theVertexEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
 
   string theVertexName = theVertex->GetName();
   try {
     return SetEnforcedVertexEntry(theFaceEntry.c_str(), 0, 0, 0, theVertexName.c_str(), theVertexEntry.c_str());
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3050,7 +3050,7 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertexWithGroup(GEOM::GEOM_Object_ptr
   ASSERT(myBaseImpl);
 
   if ((theFace->GetShapeType() != GEOM::FACE) && (theFace->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
 
   string theFaceEntry = theFace->GetStudyEntry();
@@ -3068,11 +3068,11 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertexWithGroup(GEOM::GEOM_Object_ptr
       theFaceEntry = theSFace->GetID();
   }
   if (theFaceEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   try {
     return SetEnforcedVertexEntry(theFaceEntry.c_str(), x, y, z, "", "", theGroupName);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3085,7 +3085,7 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertexNamedWithGroup(GEOM::GEOM_Objec
   ASSERT(myBaseImpl);
 
   if ((theFace->GetShapeType() != GEOM::FACE) && (theFace->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
 
   string theFaceEntry = theFace->GetStudyEntry();
@@ -3103,11 +3103,11 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertexNamedWithGroup(GEOM::GEOM_Objec
       theFaceEntry = theSFace->GetID();
   }
   if (theFaceEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   try {
     return SetEnforcedVertexEntry(theFaceEntry.c_str(), x, y, z, theVertexName, "", theGroupName);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3119,11 +3119,11 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertexGeomWithGroup(GEOM::GEOM_Object
   ASSERT(myBaseImpl);
 
   if ((theFace->GetShapeType() != GEOM::FACE) && (theFace->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
 
   if ((theVertex->GetShapeType() != GEOM::VERTEX) && (theVertex->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
 
   string theFaceEntry = theFace->GetStudyEntry();
@@ -3143,7 +3143,7 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertexGeomWithGroup(GEOM::GEOM_Object
       theFaceEntry = theSFace->GetID();
   }
   if (theFaceEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   
   if (theVertexEntry.empty()) {
     if (theVertex->GetShapeType() == GEOM::VERTEX)
@@ -3156,13 +3156,13 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertexGeomWithGroup(GEOM::GEOM_Object
       theVertexEntry = theSVertex->GetID();
   }
   if (theVertexEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
 
   string theVertexName = theVertex->GetName();
   try {
     return SetEnforcedVertexEntry(theFaceEntry.c_str(), 0, 0, 0, theVertexName.c_str(), theVertexEntry.c_str(), theGroupName);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3175,7 +3175,7 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertexGeomWithGroup(GEOM::GEOM_Object
 //  ASSERT(myBaseImpl);
 
 //  if ((theFace->GetShapeType() != GEOM::FACE) && (theFace->GetShapeType() != GEOM::COMPOUND)) {
-//    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME::BAD_PARAM);
+//    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME_CMOD::BAD_PARAM);
 //  }
 
 //  string theFaceEntry = theFace->GetStudyEntry();
@@ -3193,12 +3193,12 @@ bool BLSURFPlugin_Hypothesis_i::SetEnforcedVertexGeomWithGroup(GEOM::GEOM_Object
 //      theFaceEntry = theSFace->GetID();
 //  }
 //  if (theFaceEntry.empty())
-//    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+//    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
 
 //  try {
 //    return GetInternalEnforcedVertexEntry(theFaceEntry.c_str());
 //  } catch (SALOME_Exception& ex) {
-//    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+//    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
 //  }
 //}
 
@@ -3210,7 +3210,7 @@ BLSURFPlugin::TEnfVertexList* BLSURFPlugin_Hypothesis_i::GetEnforcedVertices(GEO
   ASSERT(myBaseImpl);
 
   if ((theFace->GetShapeType() != GEOM::FACE) && (theFace->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
 
   string theFaceEntry = theFace->GetStudyEntry();
@@ -3228,12 +3228,12 @@ BLSURFPlugin::TEnfVertexList* BLSURFPlugin_Hypothesis_i::GetEnforcedVertices(GEO
       theFaceEntry = theSFace->GetID();
   }
   if (theFaceEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
 
   try {
     return GetEnforcedVerticesEntry(theFaceEntry.c_str());
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3242,7 +3242,7 @@ bool BLSURFPlugin_Hypothesis_i::UnsetEnforcedVertex(GEOM::GEOM_Object_ptr theFac
   ASSERT(myBaseImpl);
 
   if ((theFace->GetShapeType() != GEOM::FACE) && (theFace->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
 
   string theFaceEntry = theFace->GetStudyEntry();
@@ -3260,12 +3260,12 @@ bool BLSURFPlugin_Hypothesis_i::UnsetEnforcedVertex(GEOM::GEOM_Object_ptr theFac
       theFaceEntry = theSFace->GetID();
   }
   if (theFaceEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
 
   try {
     return UnsetEnforcedVertexEntry(theFaceEntry.c_str(), x, y, z);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3274,10 +3274,10 @@ bool BLSURFPlugin_Hypothesis_i::UnsetEnforcedVertexGeom(GEOM::GEOM_Object_ptr th
   ASSERT(myBaseImpl);
 
   if ((theFace->GetShapeType() != GEOM::FACE) && (theFace->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
   if ((theVertex->GetShapeType() != GEOM::VERTEX) && (theVertex->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
 
   //  GEOM::GEOM_Gen_ptr geomGen = SMESH_Gen_i::GetGeomEngine( theFace );
@@ -3306,7 +3306,7 @@ bool BLSURFPlugin_Hypothesis_i::UnsetEnforcedVertexGeom(GEOM::GEOM_Object_ptr th
       theFaceEntry = theSFace->GetID();
   }
   if (theFaceEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   
   if (theVertexEntry.empty()) {
     if (theVertex->GetShapeType() == GEOM::VERTEX)
@@ -3319,13 +3319,13 @@ bool BLSURFPlugin_Hypothesis_i::UnsetEnforcedVertexGeom(GEOM::GEOM_Object_ptr th
       theVertexEntry = theSVertex->GetID();
   }
   if (theVertexEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   
 
   try {
     return UnsetEnforcedVertexEntry(theFaceEntry.c_str(), 0, 0, 0, theVertexEntry.c_str());
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3333,7 +3333,7 @@ bool BLSURFPlugin_Hypothesis_i::UnsetEnforcedVertices(GEOM::GEOM_Object_ptr theF
   ASSERT(myBaseImpl);
 
   if ((theFace->GetShapeType() != GEOM::FACE) && (theFace->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
 
   string theFaceEntry = theFace->GetStudyEntry();
@@ -3351,13 +3351,13 @@ bool BLSURFPlugin_Hypothesis_i::UnsetEnforcedVertices(GEOM::GEOM_Object_ptr theF
       theFaceEntry = theSFace->GetID();
   }
   if (theFaceEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   
 
   try {
     return UnsetEnforcedVerticesEntry(theFaceEntry.c_str());
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3371,7 +3371,7 @@ bool BLSURFPlugin_Hypothesis_i::AddEnforcedVertex(CORBA::Double x, CORBA::Double
   try {
     return SetEnforcedVertexEntry("", x, y, z);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3383,7 +3383,7 @@ bool BLSURFPlugin_Hypothesis_i::AddEnforcedVertexNamed(CORBA::Double x, CORBA::D
   try {
     return SetEnforcedVertexEntry("", x, y, z, theVertexName);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3393,7 +3393,7 @@ bool BLSURFPlugin_Hypothesis_i::AddEnforcedVertexNamed(CORBA::Double x, CORBA::D
 bool BLSURFPlugin_Hypothesis_i::AddEnforcedVertexGeom(GEOM::GEOM_Object_ptr theVertex)
 {
   if ((theVertex->GetShapeType() != GEOM::VERTEX) && (theVertex->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
   string theVertexEntry = theVertex->GetStudyEntry();
   
@@ -3411,13 +3411,13 @@ bool BLSURFPlugin_Hypothesis_i::AddEnforcedVertexGeom(GEOM::GEOM_Object_ptr theV
       theVertexEntry = theSVertex->GetID();
   }
   if (theVertexEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
 
   string theVertexName = theVertex->GetName();
   try {
     return SetEnforcedVertexEntry("", 0, 0, 0, theVertexName.c_str(), theVertexEntry.c_str());
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3431,7 +3431,7 @@ bool BLSURFPlugin_Hypothesis_i::AddEnforcedVertexWithGroup(CORBA::Double x, CORB
   try {
     return SetEnforcedVertexEntry("", x, y, z, "", "", theGroupName);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3446,7 +3446,7 @@ bool BLSURFPlugin_Hypothesis_i::AddEnforcedVertexNamedWithGroup(CORBA::Double x,
   try {
     return SetEnforcedVertexEntry("", x, y, z, theVertexName, "", theGroupName);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3456,7 +3456,7 @@ bool BLSURFPlugin_Hypothesis_i::AddEnforcedVertexNamedWithGroup(CORBA::Double x,
 bool BLSURFPlugin_Hypothesis_i::AddEnforcedVertexGeomWithGroup(GEOM::GEOM_Object_ptr theVertex, const char* theGroupName)
 {
   if ((theVertex->GetShapeType() != GEOM::VERTEX) && (theVertex->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
 
   string theVertexEntry = theVertex->GetStudyEntry();
@@ -3475,13 +3475,13 @@ bool BLSURFPlugin_Hypothesis_i::AddEnforcedVertexGeomWithGroup(GEOM::GEOM_Object
       theVertexEntry = theSVertex->GetID();
   }
   if (theVertexEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
 
   string theVertexName = theVertex->GetName();
   try {
     return SetEnforcedVertexEntry("", 0, 0, 0, theVertexName.c_str(), theVertexEntry.c_str(), theGroupName);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3490,14 +3490,14 @@ bool BLSURFPlugin_Hypothesis_i::RemoveEnforcedVertex(CORBA::Double x, CORBA::Dou
   try {
     return UnsetEnforcedVertexEntry("", x, y, z);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
 bool BLSURFPlugin_Hypothesis_i::RemoveEnforcedVertexGeom(GEOM::GEOM_Object_ptr theVertex)
 {
   if ((theVertex->GetShapeType() != GEOM::VERTEX) && (theVertex->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
   std::string theVertexEntry = theVertex->GetStudyEntry();
   
@@ -3515,12 +3515,12 @@ bool BLSURFPlugin_Hypothesis_i::RemoveEnforcedVertexGeom(GEOM::GEOM_Object_ptr t
       theVertexEntry = theSVertex->GetID();
   }
   if (theVertexEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   
   try {
     return UnsetEnforcedVertexEntry("", 0, 0, 0, theVertexEntry.c_str());
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3529,7 +3529,7 @@ bool BLSURFPlugin_Hypothesis_i::RemoveEnforcedVertices()
   try {
     return UnsetEnforcedVerticesEntry("");
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3647,15 +3647,15 @@ BLSURFPlugin::TEnfVertexList* BLSURFPlugin_Hypothesis_i::GetEnforcedVerticesEntr
     }
     return vertexList._retn();
   } catch (const std::invalid_argument& ex) {
-    SALOME::ExceptionStruct ExDescription;
+    SALOME_CMOD::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
-    ExDescription.type = SALOME::BAD_PARAM;
+    ExDescription.type = SALOME_CMOD::BAD_PARAM;
     ExDescription.sourceFile = "BLSURFPlugin_Hypothesis_i::GetEnforcedVerticesEntry(entry)";
     ExDescription.lineNumber = 1385;
-    throw SALOME::SALOME_Exception(ExDescription);
+    throw SALOME_CMOD::SALOME_Exception(ExDescription);
   } catch (const std::exception& ex) {
     std::cout << "Exception: " << ex.what() << std::endl;
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -3677,7 +3677,7 @@ bool BLSURFPlugin_Hypothesis_i::UnsetEnforcedVertexEntry(const char* theFaceEntr
     return false;
   } catch (const std::exception& ex) {
     std::cout << "Exception: " << ex.what() << std::endl;
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 
   return res;
@@ -3692,7 +3692,7 @@ bool BLSURFPlugin_Hypothesis_i::UnsetEnforcedVerticesEntry(const char* theFaceEn
   } catch (const std::invalid_argument& ex) {
     return false;
   } catch (const std::exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 
   return true;
@@ -3761,14 +3761,14 @@ char* BLSURFPlugin_Hypothesis_i::GetInternalEnforcedVertexAllFacesGroup()
  try {
  SetInternalEnforcedVertexWithGroup(theFace, toEnforceInternalVertices);
  } catch (SALOME_Exception& ex) {
- THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+ THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
  }
  }
 
  void BLSURFPlugin_Hypothesis_i::SetInternalEnforcedVertexWithGroup(GEOM::GEOM_Object_ptr theFace, CORBA::Boolean toEnforceInternalVertices, const char* theGroupName)
  {
  if ((theFace->GetShapeType() != GEOM::FACE) && (theFace->GetShapeType() != GEOM::COMPOUND)) {
- THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME::BAD_PARAM);
+ THROW_SALOME_CORBA_EXCEPTION("theFace shape type is not FACE or COMPOUND", SALOME_CMOD::BAD_PARAM);
  }
 
  string theFaceEntry = theFace->GetStudyEntry();
@@ -3787,12 +3787,12 @@ char* BLSURFPlugin_Hypothesis_i::GetInternalEnforcedVertexAllFacesGroup()
  theFaceEntry = theSFace->GetID();
  }
  if (theFaceEntry.empty())
- THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+ THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
 
  try {
  SetInternalEnforcedVertexEntry(theFaceEntry.c_str(), toEnforceInternalVertices, theGroupName);
  } catch (SALOME_Exception& ex) {
- THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+ THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
  }
  }
 
@@ -3808,7 +3808,7 @@ char* BLSURFPlugin_Hypothesis_i::GetInternalEnforcedVertexAllFacesGroup()
  SMESH::TPythonDump() << _this() << ".SetInternalEnforcedVertexWithGroup( " << theFaceEntry << ", " << theValueStr.c_str() << ", \"" << theGroupName << "\" )";
  } catch (const std::exception& ex) {
  std::cout << "Exception: " << ex.what() << std::endl;
- THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+ THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
  }
  }
 
@@ -3823,15 +3823,15 @@ char* BLSURFPlugin_Hypothesis_i::GetInternalEnforcedVertexAllFacesGroup()
    return CORBA::string_dup( this->GetImpl()->GetEnforcedVertexGroupName(x, y, z).c_str());
    }
    catch (const std::invalid_argument& ex) {
-   SALOME::ExceptionStruct ExDescription;
+   SALOME_CMOD::ExceptionStruct ExDescription;
    ExDescription.text = ex.what();
-   ExDescription.type = SALOME::BAD_PARAM;
+   ExDescription.type = SALOME_CMOD::BAD_PARAM;
    ExDescription.sourceFile = "BLSURFPlugin_Hypothesis_i::GetEnforcedVertexGroupName(entry)";
    ExDescription.lineNumber = 1146;
-   throw SALOME::SALOME_Exception(ExDescription);
+   throw SALOME_CMOD::SALOME_Exception(ExDescription);
    }
    catch (SALOME_Exception& ex) {
-   THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+   THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
    }
    return 0;
    }
@@ -3844,15 +3844,15 @@ char* BLSURFPlugin_Hypothesis_i::GetInternalEnforcedVertexAllFacesGroup()
    this->GetImpl()->SetEnforcedVertexGroupName(x, y, z, groupName);
    }
    catch (const std::invalid_argument& ex) {
-   SALOME::ExceptionStruct ExDescription;
+   SALOME_CMOD::ExceptionStruct ExDescription;
    ExDescription.text = ex.what();
-   ExDescription.type = SALOME::BAD_PARAM;
+   ExDescription.type = SALOME_CMOD::BAD_PARAM;
    ExDescription.sourceFile = "BLSURFPlugin_Hypothesis::SetEnforcedVertexGroupName(x,y,z)";
    ExDescription.lineNumber = 1170;
-   throw SALOME::SALOME_Exception(ExDescription);
+   throw SALOME_CMOD::SALOME_Exception(ExDescription);
    }
    catch (SALOME_Exception& ex) {
-   THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+   THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
    }
 
    SMESH::TPythonDump() << _this() << ".SetEnforcedVertexGroupName("
@@ -3901,7 +3901,7 @@ void BLSURFPlugin_Hypothesis_i::CheckShapeTypes(GEOM::GEOM_Object_ptr shape, std
   {
     std::stringstream msg;
     msg << "shape type is not in" << typesTxt.str();
-    THROW_SALOME_CORBA_EXCEPTION(msg.str().c_str(), SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION(msg.str().c_str(), SALOME_CMOD::BAD_PARAM);
   }
 }
 
@@ -3911,7 +3911,7 @@ void BLSURFPlugin_Hypothesis_i::CheckShapeType(GEOM::GEOM_Object_ptr shape, GEOM
   if (shape->GetShapeType() != theShapeType) {
     std::stringstream msg;
     msg << "shape shape type is not " << ShapeTypeToString(theShapeType);
-    THROW_SALOME_CORBA_EXCEPTION(msg.str().c_str(), SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION(msg.str().c_str(), SALOME_CMOD::BAD_PARAM);
   }
 }
 
@@ -3933,7 +3933,7 @@ std::string BLSURFPlugin_Hypothesis_i::PublishIfNeeded(GEOM::GEOM_Object_ptr sha
       shapeEntry = theSFace1->GetID();
   }
   if (shapeEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   return shapeEntry;
 }
 
@@ -4054,7 +4054,7 @@ void BLSURFPlugin_Hypothesis_i::AddPreCadFacesPeriodicityWithVertices(GEOM::GEOM
 
   size_t theLength = theSourceVertices.length();
   if (theLength != theTargetVertices.length())
-    THROW_SALOME_CORBA_EXCEPTION( "The sizes of theSourceVertices and theTargetVertices must be the same" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "The sizes of theSourceVertices and theTargetVertices must be the same" ,SALOME_CMOD::BAD_PARAM );
 
   std::vector<GEOM::shape_type> allowedShapeTypes;
   allowedShapeTypes.push_back(GEOM::FACE);
@@ -4093,7 +4093,7 @@ void BLSURFPlugin_Hypothesis_i::AddPreCadFacesPeriodicityWithVertices(GEOM::GEOM
     AddPreCadFacesPeriodicityEntry(theFace1Entry.c_str(), theFace2Entry.c_str(),
                                    theSourceVerticesEntries, theTargetVerticesEntries);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -4142,7 +4142,7 @@ void BLSURFPlugin_Hypothesis_i::AddPreCadEdgesPeriodicityWithVertices(GEOM::GEOM
 
   size_t theLength = theSourceVertices.length();
   if (theLength != theTargetVertices.length())
-    THROW_SALOME_CORBA_EXCEPTION( "The sizes of theSourceVertices and theTargetVertices must be the same" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "The sizes of theSourceVertices and theTargetVertices must be the same" ,SALOME_CMOD::BAD_PARAM );
 
   std::vector<GEOM::shape_type> allowedShapeTypes;
   allowedShapeTypes.push_back(GEOM::EDGE);
@@ -4181,7 +4181,7 @@ void BLSURFPlugin_Hypothesis_i::AddPreCadEdgesPeriodicityWithVertices(GEOM::GEOM
     AddPreCadEdgesPeriodicityEntry(theEdge1Entry.c_str(), theEdge2Entry.c_str(),
                                    theSourceVerticesEntries, theTargetVerticesEntries);
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -4235,7 +4235,7 @@ void BLSURFPlugin_Hypothesis_i::SetGMFFile(const char* theFileName) {
     if (valueChanged)// or (!valueChanged && modeChanged))
       this->GetImpl()->SetGMFFile(theFileName);// ,isBinary);
   } catch (const std::exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
   if (valueChanged)// or (!valueChanged && modeChanged))
     SMESH::TPythonDump() << _this() << ".SetGMFFile(\"" << theFileName << "\")"; //", " << isBinary << ")";

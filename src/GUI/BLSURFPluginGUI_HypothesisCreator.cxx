@@ -568,7 +568,7 @@ bool BLSURFPluginGUI_HypothesisCreator::checkParams(QString& msg) const
             break;
           }
         }
-        catch ( const SALOME::SALOME_Exception& ex )
+        catch ( const SALOME_CMOD::SALOME_Exception& ex )
         {
           msg = ex.details.text.in();
           ok = false;
@@ -599,7 +599,7 @@ bool BLSURFPluginGUI_HypothesisCreator::checkParams(QString& msg) const
             s = that->mySMPMap[entry].toStdString();
             //h->SetSizeMapEntry( e.c_str(), s.c_str() );
           }
-          catch ( const SALOME::SALOME_Exception& ex )
+          catch ( const SALOME_CMOD::SALOME_Exception& ex )
           {
             msg = ex.details.text.in();
             ok = false;

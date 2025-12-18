@@ -111,7 +111,9 @@ algo2d.SetPreCADOptionValue("periodic_tolerance", "1e-2")
 algo2d.AddPreCadEdgesPeriodicity(bottom, right, [p_bas_droite, p_bas_mil, p_bas_gauche], [p_bas_droite, p_mil_droite, p_haut_droite])
 
 
-Mesh.Compute()
+ok = Mesh.Compute()
+if not ok:
+  raise Exception("Mesh not computed")
 
 gr_left = Mesh.Group(left)
 gr_right = Mesh.Group(right)
@@ -132,8 +134,8 @@ def checkProjection(gr, mesh_translated, tol=1e-7):
     if len(ll_coincident_nodes) != mesh_translated.NbNodes():
         non_coincident_nodes = list(set(mesh_nodes) - set(coincident_nodes))
         mesh_check.MakeGroupByIds("non_coincident_nodes", SMESH.NODE, non_coincident_nodes)
-        #raise Exception("Projection failed for %s"%name)
-        print("Projection failed for %s"%name)
+        #print("Projection failed for %s"%name)
+        raise Exception("Projection failed for %s"%name)
         
 checkProjection(gr_right, bottom_rotated)
 

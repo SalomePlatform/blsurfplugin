@@ -65,7 +65,9 @@ BLSURF_1 = Mesh_1.Triangle(algo=smeshBuilder.MG_CADSurf)
 BLSURF_Parameters = BLSURF_1.Parameters()
 BLSURF_Parameters.SetPhySize( 5 )
 
-Mesh_1.Compute()
+ok = Mesh_1.Compute()
+if not ok:
+  raise Exception("Mesh not computed")
 
 # Check that vertices are not merged by preCAD preprocessing
 # when no preprocessing option has been explicitely called

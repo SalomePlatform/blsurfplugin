@@ -71,6 +71,8 @@ MG_CADSurf_Parameters_1.SetChordalError( -1 )
 # Test quadrangle dominant
 MG_CADSurf_Parameters_1.SetElementType( BLSURFPluginBuilder.QuadrangleDominant )
 isDone = Mesh_1.Compute()
+if not isDone:
+  raise Exception("Mesh not computed")
 
 assert Mesh_1.NbQuadrangles() > 0
 assert Mesh_1.NbTriangles() > 0
@@ -80,6 +82,8 @@ assert Mesh_1.NbQuadrangles() > Mesh_1.NbTriangles()
 # Test quadrangles only
 MG_CADSurf_Parameters_1.SetElementType( BLSURFPluginBuilder.Quadrangles )
 isDone = Mesh_1.Compute()
+if not isDone:
+  raise Exception("Mesh not computed")
 
 assert Mesh_1.NbQuadrangles() > 0
 assert Mesh_1.NbTriangles() == 0
@@ -88,6 +92,8 @@ assert Mesh_1.NbTriangles() == 0
 # Test triangles only
 MG_CADSurf_Parameters_1.SetElementType( BLSURFPluginBuilder.Triangles )
 isDone = Mesh_1.Compute()
+if not isDone:
+  raise Exception("Mesh not computed")
 
 assert Mesh_1.NbQuadrangles() == 0
 assert Mesh_1.NbTriangles() > 0
@@ -95,6 +101,8 @@ assert Mesh_1.NbTriangles() > 0
 # Test quadrangle dominant compatibility (to be deprecated in Salome 9)
 MG_CADSurf_Parameters_1.SetQuadAllowed( True )
 isDone = Mesh_1.Compute()
+if not isDone:
+  raise Exception("Mesh not computed")
 
 assert Mesh_1.NbQuadrangles() > 0
 assert Mesh_1.NbTriangles() > 0

@@ -99,7 +99,9 @@ params.SetRemoveTinyEdges( True )
 params.SetTinyEdgeLength( tiny_edge_length )
 #params.SetOptionValue( 'rectify_jacobian', '0' )
 
-Mesh.Compute()
+ok = Mesh.Compute()
+if not ok:
+  raise Exception("Mesh not computed")
 
 for sub_shape in sub_shapes:
   Mesh.Group(sub_shape)

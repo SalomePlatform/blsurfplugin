@@ -79,6 +79,8 @@ MG_CADSurf_Parameters_1.SetMaxSize( 1 )
 MG_CADSurf_Parameters_1.SetGradation( 1.05 )
 MG_CADSurf_Parameters_1.SetAngleMesh( 4 )
 isDone = Mesh_1.Compute()
+if not isDone:
+  raise Exception("Mesh not computed")
 
 min_1, max_1 = Mesh_1.GetMinMax(SMESH.FT_Area)
 
@@ -96,6 +98,8 @@ MG_CADSurf_Parameters_2.SetGradation( 1.05 )
 MG_CADSurf_Parameters_2.SetAngleMesh( 4 )
 MG_CADSurf_Parameters_2.SetAnisotropic( True )
 isDone = Mesh_2.Compute()
+if not isDone:
+  raise Exception("Mesh not computed")
 
 
 errorMsg = ''

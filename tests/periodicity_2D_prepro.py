@@ -96,14 +96,18 @@ algo2d.AddPreCadEdgesPeriodicity(left, right)
 algo2d.AddPreCadEdgesPeriodicity(bottom, top)
 
 
-Mesh.Compute()
+ok = Mesh.Compute()
+if not ok:
+  raise Exception("Mesh not computed")
 
 gr_left = Mesh.Group(left)
 gr_right = Mesh.Group(right)
 gr_bottom = Mesh.Group(bottom)
 gr_top = Mesh.Group(top)
 
-Mesh.Compute()
+ok = Mesh.Compute()
+if not ok:
+  raise Exception("Mesh not computed")
 
 left_translated = Mesh.TranslateObjectMakeMesh( gr_left, SMESH.DirStruct( SMESH.PointStruct ( 10, 0, 0 )), 0, 'left_translated' )
 bottom_translated = Mesh.TranslateObjectMakeMesh( gr_bottom, SMESH.DirStruct( SMESH.PointStruct ( 0, 10, 0 )), 0, 'bottom_translated' )

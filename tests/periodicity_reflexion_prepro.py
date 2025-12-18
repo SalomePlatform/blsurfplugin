@@ -116,7 +116,9 @@ gr_back = Mesh.Group(back)
 gr_bottom = Mesh.Group(bottom)
 gr_top = Mesh.Group(top)
 
-Mesh.Compute()
+ok = Mesh.Compute()
+if not ok:
+  raise Exception("Mesh not computed")
 
 left_rotated = Mesh.RotateObjectMakeMesh( gr_left, axe, -math.pi/2, NewMeshName='left_rotated' )
 

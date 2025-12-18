@@ -60,7 +60,10 @@ algo2d.SetPhySize( 8 )
 
 algo2d.SetInternalEnforcedVertexAllFaces(True)
 
-Mesh.Compute()
+ok = Mesh.Compute()
+
+if not ok:
+  raise Exception("Mesh not computed")
 
 id_node = Mesh.FindNodeClosestTo(dist_coin, 0, dist_coin)
 

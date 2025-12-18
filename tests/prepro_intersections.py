@@ -68,7 +68,9 @@ BLSURF_Parameters.SetPreCADMergeEdges( True )
 BLSURF_Parameters.SetPreCADProcess3DTopology( True )
 BLSURF_Parameters.SetPreCADOptionValue( 'remove_tiny_uv_edges', 'yes' )
 
-Mesh_1.Compute()
+ok = Mesh_1.Compute()
+if not ok:
+  raise Exception("Mesh not computed")
 
 # Check that vertices are merged by preCAD preprocessing
 nodes = []

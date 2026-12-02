@@ -19,7 +19,7 @@
 #
 
 import sys
-from salome.kernel import salome
+import salome
 
 salome.salome_init()
 
@@ -27,7 +27,7 @@ salome.salome_init()
 ### GEOM component
 ###
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 geompy = geomBuilder.New()
 
@@ -41,7 +41,7 @@ geompy.addToStudy( sphere, 'sphere' )
 ### SMESH component
 ###
 
-from salome.kernel import SMESH
+import SMESH
 from salome.smesh import smeshBuilder
 smesh = smeshBuilder.New()
 

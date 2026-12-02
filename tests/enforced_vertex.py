@@ -18,10 +18,10 @@
 # See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 #
 
-from salome.kernel import salome
+import salome
 import math
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 geompy = geomBuilder.New()
 
@@ -56,7 +56,7 @@ xyz7 = allEnforcedCoords[4]
 # Mesh
 # ====
 
-from salome.kernel import SMESH
+import SMESH
 from salome.smesh import smeshBuilder
 smesh = smeshBuilder.New()
 
